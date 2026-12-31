@@ -147,6 +147,12 @@ variable "langfuse_helm_chart_version" {
   default     = "1.5.22"
 }
 
+variable "app_version" {
+  description = "Langfuse image tag for the web and worker containers, e.g. \"3.227.3\". Null uses the Helm chart's own version. Set it to run a release that no chart carries yet."
+  type        = string
+  default     = null
+}
+
 # Resource configuration variables
 variable "langfuse_cpu" {
   description = "CPU allocation for Langfuse containers"
@@ -271,6 +277,12 @@ variable "bucket_name" {
 
 variable "disable_username_password" {
   description = "Whether to disable username/password authentication in Langfuse"
+  type        = bool
+  default     = false
+}
+
+variable "disable_signup" {
+  description = "Whether to stop new accounts from being created, by password or single sign-on. Existing accounts keep working."
   type        = bool
   default     = false
 }
