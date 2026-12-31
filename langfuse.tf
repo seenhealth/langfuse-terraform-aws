@@ -5,6 +5,12 @@ locals {
 global:
   defaultStorageClass: efs
 langfuse:
+%{if var.app_version != null~}
+  image:
+    tag: ${jsonencode(var.app_version)}
+%{endif~}
+  features:
+    signUpDisabled: ${var.disable_signup}
   salt:
     secretKeyRef:
       name: langfuse
